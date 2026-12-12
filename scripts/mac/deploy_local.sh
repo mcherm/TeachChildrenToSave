@@ -1,20 +1,26 @@
 # ========== Deploy on Tomcat 11 locally ==========
 
 # Expects to be run from the root of the TeachChildrenToSave
+# The Tomcat location is set in tomcat_env.sh (same directory as this script).
+source "$(dirname "$0")/tomcat_env.sh"
 
 # stop currently running server (if any)
-/usr/local/opt/tomcat@11/bin/catalina stop
+"$CATALINA" stop
 
 # Remove existing webapp
-rm /usr/local/opt/tomcat@11/libexec/webapps/TeachChildrenToSave.war
+rm "$WEBAPPS_DIR/TeachChildrenToSave.war"
 
 # Remove logs
-rm /usr/local/opt/tomcat@11/libexec/logs/*
+rm "$LOGS_DIR"/*
 
 # copy over the newly built tool
-cp ./target/TeachChildrenToSave.war /usr/local/opt/tomcat@11/libexec/webapps
+cp ./target/TeachChildrenToSave.war "$WEBAPPS_DIR"
 
 # start the server on port 8080
-/usr/local/opt/tomcat@11/bin/catalina start
+"$CATALINA" start
 
-# Now visit http://localhost:8080/TeachChildrenToSave
+# Tell the user where to find it (Tomcat takes a few seconds to unpack the war)
+echo ""
+echo "Deployed. Once Tomcat finishes starting, visit:"
+echo "    http://localhost:8080/TeachChildrenToSave     (DE site)"
+echo "    http://127.0.0.1:8080/TeachChildrenToSave     (FL site)"
