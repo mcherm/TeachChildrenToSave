@@ -9,3 +9,4 @@ TOMCAT_HOME=/opt/homebrew/opt/tomcat
 CATALINA="$TOMCAT_HOME/bin/catalina"
 WEBAPPS_DIR="$TOMCAT_HOME/libexec/webapps"
 LOGS_DIR="$TOMCAT_HOME/libexec/logs"
+WORK_DIR="$TOMCAT_HOME/libexec/work/Catalina/localhost"

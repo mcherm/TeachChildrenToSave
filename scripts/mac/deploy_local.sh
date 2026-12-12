@@ -10,6 +10,13 @@ source "$(dirname "$0")/tomcat_env.sh"
 # Remove existing webapp
 rm "$WEBAPPS_DIR/TeachChildrenToSave.war"
 
+# Remove the unpacked webapp and Tomcat's compiled JSPs. Maven stamps every
+# file in the war with the same fixed date (for reproducible builds), so
+# Tomcat can't tell that a JSP has changed and would keep serving the old
+# compiled version unless we clear these out.
+rm -rf "${WEBAPPS_DIR:?}/TeachChildrenToSave"
+rm -rf "${WORK_DIR:?}/TeachChildrenToSave"
+
 # Remove logs
 rm "$LOGS_DIR"/*
 

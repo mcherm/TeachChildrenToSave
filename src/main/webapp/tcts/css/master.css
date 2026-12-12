@@ -175,27 +175,24 @@ header:after {
   display: block;
   clear: both;
 }
+/* The two logos split the width in proportion to their aspect ratios
+   (about 7.7:1 and 2.8:1) so they display at the same height at any width. */
 header .delc {
-  width: 49.65035%;
+  width: 71%;
   float: left;
-  padding-top: .5em;
 }
 header .delc a, header .delc a:visited {
   height: 100%;
   width: 100%;
-  max-width: 570px;
   display: block;
 }
-header .delc img {
-  max-width: 570px;
-}
 header .dba {
-  width: 49.65035%;
+  width: 27%;
   float: right;
   text-align: right;
 }
 header .dba img {
-  max-width: 158px;
+  max-width: 250px;
 }
 
 header .fl-header {
@@ -213,16 +210,6 @@ header img {
   padding-right: 5px;
 }
 
-@media (min-width: 320px) {
-  .delc img {
-    margin-top: 15px;
-  }
-}
-@media (min-width: 768px) {
-  .delc img {
-    margin-top: 5px;
-  }
-}
 @media (min-width: 320px) {
   nav ul {
     list-style: none;
